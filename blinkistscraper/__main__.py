@@ -3,16 +3,20 @@ import sys
 import os
 import glob
 import time
+from dotenv import load_dotenv
 
-import scraper
-import generator
-import logger
+from . import scraper
+from . import generator
+from . import logger
+
+# Load environment variables from .env file
+load_dotenv()
 
 log = logger.get("blinkistscraper")
 
 
 def scraped_audio_exists(book_json):
-    from utils import get_book_pretty_filepath, get_book_pretty_filename
+    from .utils import get_book_pretty_filepath, get_book_pretty_filename
 
     filepath = get_book_pretty_filepath(book_json)
     concat_audio = os.path.join(
@@ -222,14 +226,34 @@ def main():
     if "--no-scrape" not in sys.argv:
         parser.add_argument(
             "email",
-            help="The email to log into your premium Blinkist account"
+            nargs="?",
+            default=None,
+            help="The email to log into your premium Blinkist account (can be set in .env as BLINKIST_EMAIL)"
         )
         parser.add_argument(
             "password",
-            help="The password to log into your premium Blinkist account"
+            nargs="?",
+            default=None,
+            help="The password to log into your premium Blinkist account (can be set in .env as BLINKIST_PASSWORD)"
         )
 
     args = parser.parse_args()
+
+    # Load credentials from .env if not provided via command line
+    if "--no-scrape" not in sys.argv:
+        if args.email is None:
+            args.email = os.getenv("BLINKIST_EMAIL")
+        if args.password is None:
+            args.password = os.getenv("BLINKIST_PASSWORD")
+
+        # Validate that credentials are available
+        if not args.email or not args.password:
+            parser.error(
+                "Email and password are required. Provide them either:\n"
+                "  1. As command line arguments: blinkistscraper <email> <password>\n"
+                "  2. In a .env file with BLINKIST_EMAIL and BLINKIST_PASSWORD\n"
+                "See .env.example for template."
+            )
 
     # set up logger verbosity
     logger.set_verbose(log, args.verbose)

@@ -1,0 +1,35 @@
+{
+    "id": "test-book-minimal-001",
+    "slug": "test-book-minimal",
+    "title": "Test Book - Minimal",
+    "author": "Test Author",
+    "language": "en",
+    "category": "Testing",
+    "synopsis": "This is a minimal test book for testing the blinkist-scraper without actual web scraping.",
+    "about_the_book": "This is a minimal test book for testing the blinkist-scraper without actual web scraping. It contains sample chapters with various HTML formatting.",
+    "image": "",
+    "image_url": "",
+    "created_at": "2025-11-22T10:00:00.000Z",
+    "chapters": [
+        {
+            "order_no": 0,
+            "title": "Introduction",
+            "content": "<p>This is the introduction chapter. It provides an overview of the test book.</p><p>Testing various HTML elements like <strong>bold</strong> and <em>italic</em> text.</p>"
+        },
+        {
+            "order_no": 1,
+            "title": "Chapter 1: Getting Started",
+            "content": "<p>This is the first chapter. It explains how to get started with testing.</p><ul><li>First point</li><li>Second point</li><li>Third point</li></ul>"
+        },
+        {
+            "order_no": 2,
+            "title": "Chapter 2: Advanced Topics",
+            "content": "<p>This chapter covers advanced testing topics.</p><p>Including <code>code snippets</code> and technical details.</p>"
+        },
+        {
+            "order_no": 3,
+            "title": "Conclusion",
+            "content": "<p>This is the conclusion chapter. It wraps up the key takeaways.</p><p>Remember to always test your code!</p>"
+        }
+    ]
+}

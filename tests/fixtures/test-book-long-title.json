@@ -1,0 +1,25 @@
+{
+    "id": "test-book-long-003",
+    "slug": "test-book-with-an-extremely-long-title-that-might-cause-filesystem-issues-on-some-operating-systems",
+    "title": "Test Book with an Extremely Long Title That Might Cause Filesystem Issues on Some Operating Systems Especially Windows with 260 Character Path Limits",
+    "author": "Author Name That Is Also Quite Long To Test Edge Cases",
+    "language": "en",
+    "category": "Testing & Quality Assurance",
+    "synopsis": "This book tests edge cases related to very long file names and paths.",
+    "about_the_book": "This book tests edge cases related to very long file names and paths, which can cause problems on operating systems with path length limitations.",
+    "image": "",
+    "image_url": "",
+    "created_at": "2025-11-22T10:00:00.000Z",
+    "chapters": [
+        {
+            "order_no": 0,
+            "title": "Introduction to Testing Long Filenames",
+            "content": "<p>This book is designed to test how the scraper handles very long titles and author names.</p>"
+        },
+        {
+            "order_no": 1,
+            "title": "Why This Matters for Cross-Platform Compatibility",
+            "content": "<p>Windows has a MAX_PATH limitation of 260 characters by default.</p><p>This can cause issues when creating files with long names.</p>"
+        }
+    ]
+}

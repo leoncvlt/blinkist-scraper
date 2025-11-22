@@ -24,8 +24,9 @@ def get_book_dump_filename(book_json_or_url):
 
 
 def get_book_pretty_filepath(book_json):
+    category = book_json.get("category", "Uncategorized")
     path = os.path.join(
-        "books", book_json["category"], get_book_pretty_filename(book_json)
+        "books", category, get_book_pretty_filename(book_json)
     )
     if len(path) >= 260:
         return "\\\\?\\" + path.replace("/", "\\")

@@ -1,0 +1,3 @@
+"""
+Blinkist Scraper Test Suite
+"""

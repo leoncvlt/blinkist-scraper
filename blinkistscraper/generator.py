@@ -2,13 +2,13 @@ import os
 from ebooklib import epub
 
 # from utils import *
-from utils import get_book_pretty_filename
-from utils import get_book_pretty_filepath
-from utils import is_installed
-from utils import get_or_read_json
+from .utils import get_book_pretty_filename
+from .utils import get_book_pretty_filepath
+from .utils import is_installed
+from .utils import get_or_read_json
 # from utils import get_book_short_pretty_filename
 
-import logger
+from . import logger
 
 log = logger.get(f"blinkistscraper.{__name__}")
 
@@ -41,8 +41,8 @@ def generate_book_html(book_json_or_file, cover_img_file=False):
     # when the special tag {__chapters__} is found, open the chapter template
     # file and do the same, then add the template chapter's html into the
     # book's html
+    chapters_html = []
     if "{__chapters__}" in book_template:
-        chapters_html = []
         chapter_template_file = open(
             os.path.join(os.getcwd(), "templates", "chapter.html"), "r"
         )
@@ -58,7 +58,8 @@ def generate_book_html(book_json_or_file, cover_img_file=False):
                 )
             chapters_html.append(chapter_html)
 
-    book_html = book_html.replace("{__chapters__}", "\n".join(chapters_html))
+    if chapters_html:
+        book_html = book_html.replace("{__chapters__}", "\n".join(chapters_html))
     book_html = book_html.replace("<p>&nbsp;</p>", "")
 
     # finally, export the finished book html
@@ -81,25 +82,35 @@ def generate_book_epub(book_json_or_file):
     log.info(f"Generating .epub for {book_json['slug']}")
     book = epub.EpubBook()
 
-    # set metadata
-    book.set_identifier(book_json["id"])
-    book.set_title(book_json["title"])
-    book.set_language("en")
-    book.add_author(book_json["author"])
-    book.add_metadata("DC", "description", book_json["about_the_book"])
+    # set metadata with safe defaults
+    book.set_identifier(book_json.get("id", book_json.get("slug", "unknown")))
+    book.set_title(book_json.get("title", "Untitled"))
+    book.set_language(book_json.get("language", "en"))
+    book.add_author(book_json.get("author", "Unknown Author"))
+
+    # Add description if available
+    if "about_the_book" in book_json:
+        book.add_metadata("DC", "description", book_json["about_the_book"])
+    elif "synopsis" in book_json:
+        book.add_metadata("DC", "description", book_json["synopsis"])
 
     # add chapters
     chapters = []
     # to-do: add who is this for / intro section with cover image
-    for chapter_json in book_json["chapters"]:
+    for chapter_json in book_json.get("chapters", []):
+        # Skip chapters with missing critical data
+        if not chapter_json.get("title") and not chapter_json.get("content"):
+            log.warning(f"Skipping chapter with missing title and content: {chapter_json}")
+            continue
+
         chapter = epub.EpubHtml(
-            title=chapter_json["title"],
-            file_name=f"chapter_{chapter_json['order_no']}.xhtml",
-            lang="hr",
+            title=chapter_json.get("title", "Untitled Chapter"),
+            file_name=f"chapter_{chapter_json.get('order_no', 0)}.xhtml",
+            lang=book_json.get("language", "en")[:2],
         )
 
-        title = chapter_json.get("title")
-        content = chapter_json.get("content")
+        title = chapter_json.get("title", "Untitled Chapter")
+        content = chapter_json.get("content", "<p>No content available.</p>")
         supplement = chapter_json.get("supplement") or ""
 
         chapter.content = f"<h2>{title}</h2>" + content + supplement

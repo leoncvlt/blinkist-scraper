@@ -165,3 +165,14 @@ chromedriver.zip
 
 # Misc:
 *.js
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Test outputs
+test_outputs/
+*.test.html
+*.test.epub
+*.test.pdf
