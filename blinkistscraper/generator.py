@@ -2,13 +2,13 @@ import os
 from ebooklib import epub
 
 # from utils import *
-from utils import get_book_pretty_filename
-from utils import get_book_pretty_filepath
-from utils import is_installed
-from utils import get_or_read_json
+from .utils import get_book_pretty_filename
+from .utils import get_book_pretty_filepath
+from .utils import is_installed
+from .utils import get_or_read_json
 # from utils import get_book_short_pretty_filename
 
-import logger
+from . import logger
 
 log = logger.get(f"blinkistscraper.{__name__}")
 
