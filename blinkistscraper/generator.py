@@ -41,8 +41,8 @@ def generate_book_html(book_json_or_file, cover_img_file=False):
     # when the special tag {__chapters__} is found, open the chapter template
     # file and do the same, then add the template chapter's html into the
     # book's html
+    chapters_html = []
     if "{__chapters__}" in book_template:
-        chapters_html = []
         chapter_template_file = open(
             os.path.join(os.getcwd(), "templates", "chapter.html"), "r"
         )
@@ -58,7 +58,8 @@ def generate_book_html(book_json_or_file, cover_img_file=False):
                 )
             chapters_html.append(chapter_html)
 
-    book_html = book_html.replace("{__chapters__}", "\n".join(chapters_html))
+    if chapters_html:
+        book_html = book_html.replace("{__chapters__}", "\n".join(chapters_html))
     book_html = book_html.replace("<p>&nbsp;</p>", "")
 
     # finally, export the finished book html

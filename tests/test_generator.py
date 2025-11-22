@@ -129,9 +129,8 @@ class TestGenerateBookEpub:
         assert os.path.exists(result)
 
     @pytest.mark.unit
-    def test_epub_with_unicode(self, book_with_unicode, tmp_path, monkeypatch):
+    def test_epub_with_unicode(self, book_with_unicode, setup_templates):
         """Test EPUB generation with Unicode characters"""
-        monkeypatch.chdir(tmp_path)
         # Create directory with Unicode characters
         unicode_dir = "books/Testing/Tëst Ãûthör - Test Book with Üñíçödé 日本語"
         os.makedirs(unicode_dir, exist_ok=True)
@@ -140,9 +139,8 @@ class TestGenerateBookEpub:
         assert os.path.exists(result)
 
     @pytest.mark.unit
-    def test_epub_with_malformed_chapters(self, book_with_malformed_chapters, tmp_path, monkeypatch):
+    def test_epub_with_malformed_chapters(self, book_with_malformed_chapters, setup_templates):
         """Test that malformed chapters are handled gracefully"""
-        monkeypatch.chdir(tmp_path)
         os.makedirs("books/Testing/Test Author - Test Book Malformed", exist_ok=True)
 
         # Should not crash, but should skip invalid chapters
@@ -150,9 +148,8 @@ class TestGenerateBookEpub:
         assert os.path.exists(result)
 
     @pytest.mark.unit
-    def test_epub_skip_existing(self, minimal_book_json, tmp_path, monkeypatch):
+    def test_epub_skip_existing(self, minimal_book_json, setup_templates):
         """Test that existing EPUB is not regenerated"""
-        monkeypatch.chdir(tmp_path)
         book_dir = "books/Testing/Test Author - Test Book"
         os.makedirs(book_dir, exist_ok=True)
 
@@ -201,17 +198,8 @@ class TestGenerateBookHtml:
             assert 'Test Author' in content
 
     @pytest.mark.unit
-    def test_html_skip_existing(self, minimal_book_json, tmp_path, monkeypatch):
+    def test_html_skip_existing(self, minimal_book_json, setup_templates):
         """Test that existing HTML is not regenerated"""
-        monkeypatch.chdir(tmp_path)
-
-        # Create templates
-        os.makedirs("templates", exist_ok=True)
-        with open("templates/book.html", "w") as f:
-            f.write("<html><body>{title}</body></html>")
-        with open("templates/chapter.html", "w") as f:
-            f.write("<div>{title}</div>")
-
         book_dir = "books/Testing/Test Author - Test Book"
         os.makedirs(book_dir, exist_ok=True)
 
