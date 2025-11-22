@@ -1,0 +1,22 @@
+{
+    "slug": "test-book-malformed",
+    "title": "Test Book - Malformed",
+    "author": "Test Author",
+    "language": "en",
+    "category": "Testing",
+    "synopsis": "This book has missing/malformed data to test error handling.",
+    "created_at": "2025-11-22T10:00:00.000Z",
+    "chapters": [
+        {
+            "order_no": 0,
+            "title": "Chapter with Content"
+        },
+        {
+            "order_no": 1,
+            "content": "<p>Chapter without title</p>"
+        },
+        {
+            "order_no": 2
+        }
+    ]
+}

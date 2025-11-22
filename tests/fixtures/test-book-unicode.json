@@ -1,0 +1,30 @@
+{
+    "id": "test-book-unicode-002",
+    "slug": "test-book-unicode",
+    "title": "Test Book with Üñíçödé Characters 日本語",
+    "author": "Tëst Ãûthör",
+    "language": "de",
+    "category": "Produktivität & Zeitmanagement",
+    "synopsis": "Ein Testbuch mit Unicode-Zeichen: äöüß, émojis 🚀🎉, and verschiedenen Sprachen.",
+    "about_the_book": "Ein Testbuch mit Unicode-Zeichen: äöüß, émojis 🚀🎉, und verschiedenen Sprachen wie Kyrillisch, Arabisch und Chinesisch.",
+    "image": "",
+    "image_url": "",
+    "created_at": "2025-11-22T10:00:00.000Z",
+    "chapters": [
+        {
+            "order_no": 0,
+            "title": "Einführung mit Umlauten",
+            "content": "<p>Dies ist eine Einführung mit deutschen Umlauten: ä, ö, ü, ß.</p><p>Auch französische Akzente: é, è, ê, à, ç.</p>"
+        },
+        {
+            "order_no": 1,
+            "title": "Kapitel 1: Emojis & Sonderzeichen 🌟",
+            "content": "<p>Dieses Kapitel testet Emojis: 😊 👍 🎯 💡</p><p>Und Sonderzeichen: €, £, ¥, ©, ®, ™</p>"
+        },
+        {
+            "order_no": 2,
+            "title": "Kapitel 2: Verschiedene Schriftsysteme",
+            "content": "<p>Kyrillisch: Привет мир</p><p>Griechisch: Γεια σου κόσμε</p><p>Arabisch: مرحبا بالعالم</p><p>Chinesisch: 你好世界</p>"
+        }
+    ]
+}
